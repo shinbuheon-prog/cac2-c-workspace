@@ -2,3 +2,5 @@
 *.docx
 scratchpad/
 _results/
+*.pdf
+*.xlsx
