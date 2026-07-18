@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ce_security_qa_kit — 근거 카테고리 매핑 구조도</title>
+<style>
+:root{--bg:#fbfbfa;--card:#fff;--line:#e6e4df;--ink:#2b2a27;--sub:#77736c;
+--a:#2f6f4e;--b:#2b5d8a;--c:#8a5a2b;--d:#6b3f8a;--e:#8a2b52;--f:#3f5a6b;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:19px;margin:0 0 4px}
+.lead{color:var(--sub);font-size:12px;margin-bottom:18px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 13px;flex:1;min-width:120px}
+.stat b{display:block;font-size:17px}
+.stat span{font-size:11px;color:var(--sub)}
+h2{font-size:14px;margin:22px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.pipe{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:11.5px;flex:1;min-width:105px}
+.step b{display:block;font-size:10px;color:var(--sub);font-weight:600}
+.step.key{border-color:#c9b896;background:#fffdf7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:11px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px;border-left-width:4px;border-left-style:solid}
+.cat h3{margin:0 0 3px;font-size:13px}
+.cat .q{font-size:11px;color:var(--sub);margin-bottom:9px}
+.src{display:flex;gap:6px;padding:4px 0;border-top:1px dashed var(--line);font-size:11.5px}
+.src:first-of-type{border-top:none}
+.code{font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:10.5px;padding:1px 5px;border-radius:4px;background:#f0efec;white-space:nowrap;height:fit-content}
+.flag{color:var(--warn);font-size:10.5px;display:block;margin-top:1px}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}
+.trap{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:11px}
+.trap b{font-size:11.5px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+.fbox{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px}
+.fbox b{font-size:12px}
+.fbox ul{margin:6px 0 0;padding-left:16px;font-size:11.5px;color:var(--sub)}
+.foot{margin-top:22px;padding-top:11px;border-top:1px solid var(--line);font-size:11px;color:var(--sub)}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>근거 카테고리 매핑 구조도 <span style="font-size:12px;color:var(--sub);font-weight:400">· ce_security_qa_kit</span></h1>
+<div class="lead">Claude Enterprise 도입 확인항목 → 공개 공식문서 근거 매핑 설계. 2026-07-17 기준 · 내부 운영용(비공개)</div>
+
+<div class="stats">
+  <div class="stat"><b>39</b><span>등재 근거 URL</span></div>
+  <div class="stat"><b>37</b><span>실열람 검증 완료</span></div>
+  <div class="stat"><b>2</b><span>본문 미취득(SPA)</span></div>
+  <div class="stat"><b>6</b><span>카테고리 A~F</span></div>
+  <div class="stat"><b>24</b><span>표준 확인항목</span></div>
+  <div class="stat"><b>8</b><span>함정 체크 축</span></div>
+</div>
+
+<h2>처리 파이프라인 (SKILL.md 8단계)</h2>
+<div class="pipe">
+  <div class="step"><b>1</b>항목 분해</div>
+  <div class="step"><b>2</b>카테고리 분류<br><span style="color:var(--sub);font-size:10px">A~F 매핑</span></div>
+  <div class="step key"><b>3</b>근거 매핑<br><span style="color:var(--sub);font-size:10px">우선순위 캐스케이드</span></div>
+  <div class="step key"><b>4</b>함정 체크<br><span style="color:var(--sub);font-size:10px">8축 대조</span></div>
+  <div class="step key"><b>5</b>라벨 확정<br><span style="color:var(--sub);font-size:10px">✅ / ⚠ / 🏢</span></div>
+  <div class="step"><b>6</b>해소 로드맵</div>
+  <div class="step"><b>7</b>견적 골격</div>
+  <div class="step key"><b>8</b>최종 검산</div>
+</div>
+<div style="font-size:11px;color:var(--sub);margin-bottom:4px">
+  <b>소스 우선순위</b>: ① 계약·약관 명문(A-1·A-3) &gt; ② 헬프센터·플랫폼 사양(support·platform) &gt; ③ 소구·마케팅(F-5a) — 상위가 있으면 하위로 대체 금지
+</div>
+
+<h2>카테고리별 근거 매핑</h2>
+<div class="grid">
+
+  <div class="cat" style="border-left-color:var(--a)">
+    <h3>A · 학습·처리 <span style="font-weight:400;color:var(--sub);font-size:11px">4건</span></h3>
+    <div class="q">표준질문 1~3 — 학습 사용 여부·예외·커넥터 데이터 취급</div>
+    <div class="src"><span class="code">A-1</span><span>Commercial Terms §B(학습 미사용 명문) <b style="color:var(--a)">최상위 근거</b></span></div>
+    <div class="src"><span class="code">A-2</span><span>학습 사용 FAQ<span class="flag">예외 = 피드백 제출 등 명시적 허용(옵트인 포함)</span></span></div>
+    <div class="src"><span class="code">A-3</span><span>DPA<span class="flag">§G 침해통지 48h · §C 서브프로세서 이의 15일 · Sch.2 TLS1.2+/AES-256/연1회 침투테스트</span></span></div>
+    <div class="src"><span class="code">A-4</span><span>Google Workspace 커넥터</span></div>
+  </div>
+
+  <div class="cat" style="border-left-color:var(--b)">
+    <h3>B · 보관·삭제(ZDR) <span style="font-weight:400;color:var(--sub);font-size:11px">7건</span></h3>
+    <div class="q">표준질문 4~7 — 보관기간·ZDR 가부·삭제 절차·소비자판 차이</div>
+    <div class="src"><span class="code">B-1</span><span>데이터 보관·ZDR <b style="color:var(--b)">핵심</b><span class="flag">Bedrock=클라우드 사업자가 처리 주체 명문 · HIPAA readiness</span></span></div>
+    <div class="src"><span class="code">B-2</span><span>Claude Code ZDR<span class="flag">채팅 UI·Cowork 비대상 · 가용성=개별 심사</span></span></div>
+    <div class="src"><span class="code">B-4</span><span>커스텀 보관기간(Enterprise)<span class="flag">최소 30일 · 미설정 시 기본 무기한 ← 기본값 함정</span></span></div>
+    <div class="src"><span class="code">B-3</span><span>조직 보관 기간<span class="flag">⚠ 재열람 시 미인덱스 — 대표 근거는 B-4 사용</span></span></div>
+    <div class="src"><span class="code">B-5·B-6</span><span>ZDR 적용 제품 · Team/Enterprise 삭제</span></div>
+    <div class="src"><span class="code">B-7</span><span>소비자판 보관 정책(B-3과 쌍으로 대비)</span></div>
+  </div>
+
+  <div class="cat" style="border-left-color:var(--c)">
+    <h3>C · 배포·데이터 소재·모델 <span style="font-weight:400;color:var(--sub);font-size:11px">9건</span></h3>
+    <div class="q">표준질문 8~11 — 처리 위치·리전·대안 경로·모델 종료</div>
+    <div class="src"><span class="code">C-2</span><span>AWS Marketplace 블로그<span class="flag">「완전한 SaaS(Anthropic 운영)」 명시 · 가격 수치는 시점 라벨 필수</span></span></div>
+    <div class="src"><span class="code">C-8</span><span>서버 위치<span class="flag">저장=미국 · 일본 국내 상주 옵션 공개문서 없음</span></span></div>
+    <div class="src"><span class="code">C-4</span><span>Data residency<span class="flag">inference_geo=us/global · workspace geo=us뿐(EU·일본 없음)</span></span></div>
+    <div class="src"><span class="code">C-5</span><span>Claude Platform on AWS<span class="flag">⚠ API 제품 문서 — 채팅 제품에 직결 인용 금지</span></span></div>
+    <div class="src"><span class="code">C-3</span><span>Amazon Bedrock<span class="flag">⚠ 개요만 — 처리 주체 명문은 B-1</span></span></div>
+    <div class="src"><span class="code">C-6</span><span>Pricing<span class="flag">도입가 기한(8/31) · 신형 토크나이저 약 +30% 토큰</span></span></div>
+    <div class="src"><span class="code">C-7·C-9</span><span>모델 지원 종료(최소 60일 전 통지) · 모델 라인업</span></div>
+    <div class="src"><span class="code">C-1</span><span>Marketplace 제품페이지</span></div>
+  </div>
+
+  <div class="cat" style="border-left-color:var(--d)">
+    <h3>D · 액세스 제어 <span style="font-weight:400;color:var(--sub);font-size:11px">4건</span></h3>
+    <div class="q">표준질문 12~14 — 네트워크 제한·SSO/SCIM·계정 이관</div>
+    <div class="src"><span class="code">D-1</span><span>IP allowlisting <span style="color:var(--d)">Enterprise 전용</span></span></div>
+    <div class="src"><span class="code">D-2</span><span>Tenant Restrictions <span style="color:var(--d)">Enterprise 전용</span></span></div>
+    <div class="src"><span class="code">D-3</span><span>도메인 클레임·이관</span></div>
+    <div class="src"><span class="code">D-4</span><span>SSO / SCIM 프로비저닝</span></div>
+  </div>
+
+  <div class="cat" style="border-left-color:var(--e)">
+    <h3>E · 감사·권한 <span style="font-weight:400;color:var(--sub);font-size:11px">6건</span></h3>
+    <div class="q">표준질문 15~18 — 감사 로그·컴플라이언스 API·역할·벤더 접근</div>
+    <div class="src"><span class="code">E-1</span><span>감사 로그 <span style="color:var(--e)">Enterprise 전용·180일</span></span></div>
+    <div class="src"><span class="code">E-2·E-6</span><span>Activity Feed(6년) · Compliance API 개요</span></div>
+    <div class="src"><span class="code">E-3</span><span>역할·권한(커스텀 역할 포함)</span></div>
+    <div class="src"><span class="code">E-5</span><span>Access Transparency<span class="flag">⚠ API/Claude Code 전용 — Enterprise 채팅·Cowork 비대상. 채팅 근거로 인용 금지</span></span></div>
+    <div class="src"><span class="code">E-4</span><span>Cowork OpenTelemetry</span></div>
+  </div>
+
+  <div class="cat" style="border-left-color:var(--f)">
+    <h3>F · 계약·인증·운영 <span style="font-weight:400;color:var(--sub);font-size:11px">9건</span></h3>
+    <div class="q">표준질문 19~24 — 인증·DPA·서브프로세서·취약점·SLA·암호화</div>
+    <div class="src"><span class="code">F-3</span><span>보안 인증(SOC 2 I&amp;II · ISO 27001:2022 · ISO 42001:2023 · HIPAA-ready)</span></div>
+    <div class="src"><span class="code">F-1</span><span>CMEK<span class="flag">Enterprise=조직 단위·US 리전만·비가역</span></span></div>
+    <div class="src"><span class="code">F-7</span><span>취약점 책임 공개(HackerOne 경유)</span></div>
+    <div class="src"><span class="code">F-8</span><span>상태페이지<span class="flag">⚠ 계약형 SLA 공개문서 미발견 — 「uptime 공표만」이 정직 답변</span></span></div>
+    <div class="src"><span class="code">F-5 / F-5a</span><span>Enterprise 개요(사양층) / 소구 총람(마케팅층)<span class="flag">2단 인용 — 기능 주장은 F-5 병기 · ko/ja판 존재</span></span></div>
+    <div class="src"><span class="code">F-2 / F-6</span><span>Trust Center / 서브프로세서<span class="flag">⚠ JS 렌더 SPA — 본문 미취득. 인용 시 브라우저 실열람+열람일 기록</span></span></div>
+    <div class="src"><span class="code">F-4</span><span>Usage Policy(AUP)</span></div>
+  </div>
+
+</div>
+
+<h2>함정 체크 8축 (라벨 확정 전 필수 대조)</h2>
+<div class="traps">
+  <div class="trap"><b>제품 경계</b><br>API 문서 ↔ 채팅 제품 <span style="color:var(--warn)">C-5·E-5</span></div>
+  <div class="trap"><b>적용 범위</b><br>ZDR 대상 한정 <span style="color:var(--warn)">B-1·B-2</span></div>
+  <div class="trap"><b>데이터 단계</b><br>전송/저장/학습/로그 각각 상이</div>
+  <div class="trap"><b>주체 분리</b><br>벤더/클라우드/서브프로세서/고객</div>
+  <div class="trap"><b>플랜 경계</b><br>Enterprise 전용 <span style="color:var(--warn)">D-1·D-2·E-1</span></div>
+  <div class="trap"><b>기본값 함정</b><br>미설정 시 어떻게 <span style="color:var(--warn)">B-4</span></div>
+  <div class="trap"><b>원칙·예외</b><br>예외 요건부터 <span style="color:var(--warn)">A-2</span></div>
+  <div class="trap"><b>시점 분리</b><br>계약/운용/개정 <span style="color:var(--warn)">C-6</span></div>
+</div>
+
+<h2>파일 역할 · 문맥 로드 설계</h2>
+<div class="files">
+  <div class="fbox"><b>모델 상시 로드 (3파일 · 약 20KB)</b>
+    <ul><li><b>SKILL.md</b> — 판정 규칙·8단계·정직성 가드 <i>(규칙 단일 원천)</i></li>
+      <li><b>근거인덱스.md</b> — 39건 A~F <i>(근거 단일 원천)</i></li>
+      <li><b>Q&amp;A_템플릿.md</b> — 출력 형식 <i>(형식 단일 원천)</i></li></ul></div>
+  <div class="fbox"><b>조건부 로드</b>
+    <ul><li><b>외부전달_템플릿.md</b> — 고객 송부 문서 작성 시에만(상시 로드 금지 · 6.9KB 절감)</li></ul></div>
+  <div class="fbox"><b>사람이 읽음 (미로드)</b>
+    <ul><li>手順書.md — 등록·실행·검수·트러블슈팅</li>
+      <li>표준확인항목_체크리스트.md — 24문항</li>
+      <li>샘플_실행_입출력.md · README.md · 이 구조도</li></ul></div>
+</div>
+
+<div class="foot">
+  <b>커버리지 대장</b>: 등재 39 / 실열람 검증 37 / 본문 미취득 2(F-2·F-6 = SPA) / 미편입 보류 2(MCP 커넥터 — 직접 열람 후 편입 판단).
+  갱신 시 <code>근거인덱스.md</code>만 교체하면 전체 최신화(규칙·형식 불변) — 이 구조가 재현성의 핵심.<br>
+  ⚠ 표기는 오용·미취득 주의 항목. 각 답변 작성 시 URL 원문 재확인 필수.
+</div>
+
+</div></body></html>
