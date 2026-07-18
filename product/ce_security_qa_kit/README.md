@@ -37,3 +37,7 @@
 ## 관련
 - 응모서: `cac2/2026-07-14_응모서초안_Claude도입컨설팅자동화_C부문.md`
 - 아키텍처: `cac2/appendix_C_setting_architecture_kr.html`
+
+## 방법론 참조 (출처 명기)
+파이프라인 설계 요소 3종은 공개 오픈소스(Apache-2.0) 법률 RAG 프로젝트의 방법론을 **자기 언어로 재구현**한 것(데이터·코드 미복제·아이디어 참조):
+- **소스 우선순위 캐스케이드**·**Anti-Shortcutting(근거 매핑 후 라벨 확정)**·**확신도 3단 계량** ← `LLM-OS-Models/KoHRM-text`(변호사시험 RAG 컨텍스트·추론 제어 문서)·`legalize-kr`(법령 as code) 구조 참조. 라이선스 원문(NOTICE·귀속) 재확인은 대외 배포 전 게이트.
